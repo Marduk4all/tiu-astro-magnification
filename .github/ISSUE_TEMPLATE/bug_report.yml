@@ -1,0 +1,38 @@
+name: Bug report
+description: Something doesn't work or a result looks wrong
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting! You can write in English or German.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you enter, what did you expect, and what did you get instead? For wrong values, please name your source or calculation.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Inputs
+      description: Focal length, aperture, Barlow, sensor, video format, object - or the command you ran.
+      placeholder: "tiu-astro-magnification calc --focal 900 --aperture 90"
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Windows
+        - Linux
+    validations:
+      required: true

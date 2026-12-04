@@ -1,0 +1,10 @@
+/target
+/corpus/private/
+/out/
+*.debug/
+.DS_Store
+# Phase 1 (FRAMEWORK.md §10): noch keine Screenshots im Repo
+/docs/images/
+/.claude/
+# Altes PureBasic-Original: bleibt lokal (enthält Benutzer- und Rechnernamen)
+/B-Magnification R2/
