@@ -82,13 +82,14 @@ jobs:
           target\x86_64-pc-windows-msvc\release\tiu-astro-magnification.exe calc
 
   macos:
-    runs-on: macos-latest
+    # Intel-Runner: für Apple Silicon (macos-latest) teilte GitHub wiederholt keinen zu.
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-apple-darwin, x86_64-apple-darwin
-      - name: Tests (Apple Silicon)
+      - name: Tests
         run: cargo test --workspace --all-features
       - name: Universal-Binaries und App
         run: |
@@ -108,9 +109,11 @@ jobs:
               echo "::error::$b: Nicht-System-Bibliothek gelinkt"; exit 1
             fi
           done
-      - name: Binary läuft (arm64 und x86_64)
+      - name: Binary läuft (arm64 nur auf Apple-Silicon-Runnern)
         run: |
-          arch -arm64 ./tiu-astro-magnification-universal calc --json > a.json
           arch -x86_64 ./tiu-astro-magnification-universal calc --json > b.json
-          cat a.json
-          cmp a.json b.json && echo "gleich über Architekturen" || echo "::warning::arm64 und x86_64 liefern unterschiedliche Ergebnisse"
+          cat b.json
+          if [ "$(uname -m)" = arm64 ]; then
+            arch -arm64 ./tiu-astro-magnification-universal calc --json > a.json
+            cmp a.json b.json && echo "gleich über Architekturen" || echo "::warning::arm64 und x86_64 liefern unterschiedliche Ergebnisse"
+          fi
