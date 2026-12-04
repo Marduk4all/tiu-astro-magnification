@@ -6,7 +6,8 @@ Verbindlich: `/Volumes/2TB extern/Claude Projekte/Dokumentation/FRAMEWORK.md`
 Freigegeben am 04.12.2026 wie empfohlen (§6); vorerst **nur lokal**, Ziel ist ein lauffähiger Prototyp.
 
 ## Stand 04.12.2026
-- M0–M3 umgesetzt, aus M4: Icon, macOS-App, CI/Release-Workflows, öffentliches Repo. Offen: Prototyp-Release `v0.1.0`.
+- M0–M3 umgesetzt, aus M4: Icon, macOS-App, CI/Release-Workflows, öffentliches Repo,
+  Prototyp-Release `v0.1.0`. macOS-Jobs laufen auf `macos-15-intel`.
 - Objekttabelle aus den NASA NSSDCA Fact Sheets; die Richtwerte in §3 sind dadurch ersetzt (Werte in `object.rs`:
   u. a. Mars bis 25,6″, Jupiter ab 30,5″, Saturn bis 19,9″). F3 gilt für Jupiter nur beim Maximum.
 - Referenzfall mit neuem Mond-Mittel 1865″: ca. 434 px im 1080p-Video (die 456 px unten gelten für den alten Durchmesser).
